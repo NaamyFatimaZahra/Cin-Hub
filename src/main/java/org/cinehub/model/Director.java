@@ -33,7 +33,7 @@ public class Director {
     @Column(name = "biography", columnDefinition = "TEXT")
     private String biography;
 
-    @OneToMany(mappedBy = "director", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "director", fetch = FetchType.EAGER)
     @JsonIgnoreProperties("director")
     private List<Film> films = new ArrayList<>();
 

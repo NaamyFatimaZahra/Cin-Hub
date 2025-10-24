@@ -122,6 +122,6 @@ public class FilmController {
 
     @GetMapping("/test")
     public ResponseEntity<String> test() {
-        return ResponseEntity.ok("✅ API CineHub is working!");
+        return ResponseEntity.ok(" API CineHub is working!");
     }
 }

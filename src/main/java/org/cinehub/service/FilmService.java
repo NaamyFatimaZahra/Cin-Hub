@@ -82,7 +82,7 @@ public class FilmService {
                 .collect(Collectors.toList());
     }
 
-    
+
     public void deleteFilm(Long id) {
         if (!filmRepository.existsById(id)) {
             throw new FilmNotFoundException("Film non trouvé avec l'ID: " + id);
@@ -192,5 +192,24 @@ public class FilmService {
         return filmRepository.save(existingFilm);
     }
 
+    public List<FilmDTO> getFilmography(Long directorId) {
+        Director director = directorRepository.findById(directorId)
+                .orElseThrow(() -> new NotFoundException("Director not found with id " + directorId));
+
+        return director.getFilms().stream()
+                .map(this::toFilmDTO)
+                .collect(Collectors.toList());
+    }
+    private FilmDTO toFilmDTO(Film film) {
+        FilmDTO dto = new FilmDTO();
+        dto.setTitle(film.getTitle());
+        dto.setReleaseYear(film.getReleaseYear() != null ? film.getReleaseYear() : null);
+        dto.setDuration(film.getDuration());
+        dto.setSynopsis(film.getSynopsis());
+        dto.setRating(film.getRating());
+        dto.setDirectorId(film.getDirector() != null ? film.getDirector().getIdDirector() : null);
+        dto.setCategoryId(film.getCategory() != null ? film.getCategory().getIdCategory() : null);
+        return dto;
+    }
 
 }
