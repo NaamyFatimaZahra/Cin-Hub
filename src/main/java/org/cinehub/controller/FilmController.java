@@ -20,132 +20,108 @@ public class FilmController {
 
     @PostMapping
     public ResponseEntity<Film> addFilm(@RequestBody FilmDTO filmDTO) {
-        try {
+
             Film newFilm = filmService.addFilm(filmDTO);
             return new ResponseEntity<>(newFilm, HttpStatus.CREATED);
-        } catch (IllegalArgumentException e) {
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Film> getFilm(@PathVariable Long id) {
-        try {
+    public ResponseEntity<Film> getFilm(@PathVariable("id") Long id) {
+
             Film film = filmService.getFilmById(id);
             return new ResponseEntity<>(film, HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
+
     }
+
 
     @GetMapping
     public ResponseEntity<List<Film>> getAllFilms() {
-        try {
+
             List<Film> films = filmService.getAllFilms();
             return new ResponseEntity<>(films, HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+
     }
+
 
     @GetMapping("/search")
-    public ResponseEntity<List<Film>> searchFilmByTitle(@RequestParam String title) {
-        try {
+    public ResponseEntity<List<Film>> searchFilmByTitle(@RequestParam("title") String title) {
+
             List<Film> films = filmService.searchByTitle(title);
             return new ResponseEntity<>(films, HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+
     }
+
 
     @GetMapping("/filter/year")
-    public ResponseEntity<List<Film>> filterByYear(@RequestParam int year) {
-        try {
+    public ResponseEntity<List<Film>> filterByYear(@RequestParam("releaseYear") int year) {
+
             List<Film> films = filmService.filterByYear(year);
             return new ResponseEntity<>(films, HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+
     }
 
+
     @GetMapping("/filter/rating")
-    public ResponseEntity<List<Film>> filterByMinRating(@RequestParam double minRating) {
-        try {
+    public ResponseEntity<List<Film>> filterByMinRating(@RequestParam("minRating") double minRating) {
+
             List<Film> films = filmService.filterByMinRating(minRating);
             return new ResponseEntity<>(films, HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+
     }
 
     @GetMapping("/filter/category/{categoryId}")
-    public ResponseEntity<List<Film>> filterByCategory(@PathVariable Long categoryId) {
-        try {
+    public ResponseEntity<List<Film>> filterByCategory(@PathVariable("categoryId") Long categoryId) {
+
             List<Film> films = filmService.filterByCategory(categoryId);
             return new ResponseEntity<>(films, HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+
     }
 
     @GetMapping("/filter/director/{directorId}")
-    public ResponseEntity<List<Film>> filterByDirector(@PathVariable Long directorId) {
-        try {
+    public ResponseEntity<List<Film>> filterByDirector(@PathVariable("directorId") Long directorId) {
+
             List<Film> films = filmService.filterByDirector(directorId);
             return new ResponseEntity<>(films, HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Film> updateFilm(@PathVariable Long id, @RequestBody FilmDTO filmDTO) {
-        try {
+    public ResponseEntity<Film> updateFilm(@PathVariable("id") Long id, @RequestBody FilmDTO filmDTO) {
+
             Film updatedFilm = filmService.updateFilm(id, filmDTO);
             return new ResponseEntity<>(updatedFilm, HttpStatus.OK);
-        } catch (IllegalArgumentException e) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteFilm(@PathVariable Long id) {
-        try {
+    public ResponseEntity<Void> deleteFilm(@PathVariable("id") Long id) {
+
             filmService.deleteFilm(id);
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-        } catch (IllegalArgumentException e) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+
     }
 
     @GetMapping("/top-rated")
     public ResponseEntity<List<Film>> getTopRatedFilms() {
-        try {
+
             List<Film> films = filmService.getTopRatedFilms();
             return new ResponseEntity<>(films, HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+
     }
+
 
     @GetMapping("/recent")
     public ResponseEntity<List<Film>> getRecentFilms() {
-        try {
+
             List<Film> films = filmService.getRecentFilms();
             return new ResponseEntity<>(films, HttpStatus.OK);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+
     }
+
 
     @GetMapping("/test")
     public ResponseEntity<String> test() {
-        return ResponseEntity.ok("API CineHub is working!");
+        return ResponseEntity.ok("✅ API CineHub is working!");
     }
 }

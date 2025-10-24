@@ -62,8 +62,7 @@ public class FilmService {
 
     @Transactional(readOnly = true)
     public Film getFilmById(Long id) {
-        return filmRepository.findById(id)
-                .orElseThrow(() -> new FilmNotFoundException("Film non trouvé avec l'ID: " + id));
+        return filmRepository.findById(id).orElseThrow(() -> new FilmNotFoundException("Film non trouvé avec l'ID: " + id));
     }
 
     @Transactional(readOnly = true)
@@ -83,7 +82,7 @@ public class FilmService {
                 .collect(Collectors.toList());
     }
 
-    // Supprimer un film
+    
     public void deleteFilm(Long id) {
         if (!filmRepository.existsById(id)) {
             throw new FilmNotFoundException("Film non trouvé avec l'ID: " + id);

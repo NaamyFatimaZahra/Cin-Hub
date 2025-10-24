@@ -22,7 +22,7 @@ public class Category {
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
 
-    @OneToMany(mappedBy = "category", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "category", fetch = FetchType.EAGER)
     @JsonIgnoreProperties("category")
     private List<Film> films = new ArrayList<>();
 

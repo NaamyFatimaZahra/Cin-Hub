@@ -40,7 +40,7 @@ public class Film {
     @JsonIgnoreProperties("films")
     private Director director;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "category_id", nullable = false)
     @JsonIgnoreProperties("films")
     private Category category;
