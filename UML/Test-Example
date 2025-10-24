@@ -1,0 +1,147 @@
+Bien sûr 👍 Voici plusieurs **exemples concrets** pour tester ton contrôleur `FilmController` dans **Postman**.
+Ces requêtes supposent que ton backend tourne sur `http://localhost:8080`.
+
+---
+
+## 🎬 **1️⃣ Ajouter un film**
+**Méthode :** `POST`
+**URL :** `http://localhost:8080/api/films`
+**Body → raw → JSON :**
+```json
+{
+  "title": "Inception",
+  "description": "Un voleur qui infiltre les rêves pour voler des secrets.",
+  "year": 2010,
+  "rating": 8.8,
+  "categoryId": 1,
+  "directorId": 2
+}
+```
+**Réponse attendue (201 Created) :**
+```json
+{
+  "id": 5,
+  "title": "Inception",
+  "description": "Un voleur qui infiltre les rêves pour voler des secrets.",
+  "year": 2010,
+  "rating": 8.8,
+  "category": { "id": 1, "name": "Science-Fiction" },
+  "director": { "id": 2, "name": "Christopher Nolan" }
+}
+```
+
+---
+
+## 🎥 **2️⃣ Récupérer un film par ID**
+**Méthode :** `GET`
+**URL :** `http://localhost:8080/api/films/5`
+
+**Réponse attendue (200 OK) :**
+```json
+{
+  "id": 5,
+  "title": "Inception",
+  "description": "Un voleur qui infiltre les rêves pour voler des secrets.",
+  "year": 2010,
+  "rating": 8.8
+}
+```
+
+---
+
+## 📚 **3️⃣ Récupérer tous les films**
+**Méthode :** `GET`
+**URL :** `http://localhost:8080/api/films`
+
+**Réponse attendue (200 OK) :**
+```json
+[
+  { "id": 1, "title": "Avatar", "rating": 8.1 },
+  { "id": 2, "title": "Inception", "rating": 8.8 },
+  { "id": 3, "title": "Interstellar", "rating": 8.6 }
+]
+```
+
+---
+
+## 🔍 **4️⃣ Rechercher un film par titre**
+**Méthode :** `GET`
+**URL :** `http://localhost:8080/api/films/search?title=Inception`
+
+**Réponse attendue :**
+```json
+[
+  {
+    "id": 5,
+    "title": "Inception",
+    "rating": 8.8
+  }
+]
+```
+
+---
+
+## 📅 **5️⃣ Filtrer par année**
+**Méthode :** `GET`
+**URL :** `http://localhost:8080/api/films/filter/year?year=2010`
+
+---
+
+## ⭐ **6️⃣ Filtrer par note minimale**
+**Méthode :** `GET`
+**URL :** `http://localhost:8080/api/films/filter/rating?minRating=8.0`
+
+---
+
+## 🎭 **7️⃣ Filtrer par catégorie**
+**Méthode :** `GET`
+**URL :** `http://localhost:8080/api/films/filter/category/1`
+
+---
+
+## 🎬 **8️⃣ Filtrer par réalisateur**
+**Méthode :** `GET`
+**URL :** `http://localhost:8080/api/films/filter/director/2`
+
+---
+
+## ✏️ **9️⃣ Mettre à jour un film**
+**Méthode :** `PUT`
+**URL :** `http://localhost:8080/api/films/5`
+**Body → raw → JSON :**
+```json
+{
+  "title": "Inception (Director's Cut)",
+  "description": "Version longue du film culte de Nolan",
+  "year": 2010,
+  "rating": 9.0,
+  "categoryId": 1,
+  "directorId": 2
+}
+```
+
+---
+
+## ❌ **🔟 Supprimer un film**
+**Méthode :** `DELETE`
+**URL :** `http://localhost:8080/api/films/5`
+
+**Réponse attendue :**
+```
+204 No Content
+```
+
+---
+
+## 🧪 **11️⃣ Tester le fonctionnement de l’API**
+**Méthode :** `GET`
+**URL :** `http://localhost:8080/api/films/test`
+
+**Réponse attendue (200 OK) :**
+```
+API CineHub is working!
+```
+
+---
+
+Souhaites-tu que je te crée un **fichier Postman Collection (.json)** à importer directement dans Postman avec toutes ces requêtes prêtes à l’emploi ?
